@@ -10,14 +10,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // inicializamos ViewModel
-        val miViewModel: MyViewModel = MyViewModel()
-
         enableEdgeToEdge()
         setContent {
             MVVM_basicTheme {
-                // llamamos a la IU pasando el ViewModel
-                IU(miViewModel)
+                IU(MyViewModel)
             }
         }
     }
