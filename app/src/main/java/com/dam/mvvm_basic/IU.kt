@@ -34,6 +34,7 @@ import androidx.compose.runtime.collectAsState
 fun IU(miViewModel: MyViewModel) {
     // para que sea mas facil la etiqueta del log
     // val TAG_LOG = "miDebug"
+    val contador = miViewModel.contador.collectAsState().value
 
     // botones en horizontal
     Column(
@@ -41,6 +42,9 @@ fun IU(miViewModel: MyViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceAround)
     {
+        if (contador>0) {
+            Text(text = contador.toString(), fontSize = 48.sp)
+        }
         Column {
             Row {
                 // creo un boton rojo
