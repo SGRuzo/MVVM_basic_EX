@@ -44,5 +44,11 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
 enum class EstadosAuxiliares(val txt: String) {
     AUX1(txt = "aux1"),
     AUX2(txt = "aux2"),
-    AUX3(txt = "aux3"),
+    AUX3(txt = "aux3");
+    fun EstadosAuxiliares.transformar(msg: String): String =
+        when (this) {
+            EstadosAuxiliares.AUX1 -> msg
+            EstadosAuxiliares.AUX2 -> msg.lowercase()
+            EstadosAuxiliares.AUX3 -> msg.uppercase()
+        }
 }
